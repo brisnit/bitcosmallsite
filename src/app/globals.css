@@ -1,0 +1,449 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+:root {
+  --navy: #1e3263;
+  --orange: #ff6100;
+  --white: #ffffff;
+  --ink: #15191f;
+  --mist: #f3f4f5;
+
+  /* Derived neutrals (tints of the brand palette, used sparingly) */
+  --navy-deep: #16264c;
+  --ink-soft: #20262f;
+  --line-dark: rgb(255 255 255 / 0.12);
+  --line-light: rgb(21 25 31 / 0.12);
+  --muted-dark: rgb(255 255 255 / 0.68);
+  --muted-light: #4a5260;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-hover: 200ms;
+  --t-reveal: 700ms;
+  --t-major: 900ms;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --header-h: 76px;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-orange: var(--orange);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-mist: var(--mist);
+  --color-muted: var(--muted-light);
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --ease-brand: var(--ease);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ───────────────────────── Layout helpers ───────────────────────── */
+.container-x {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section-y {
+  padding-block: clamp(5rem, 11vw, 10rem);
+}
+
+/* ───────────────────────── Typography ───────────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+}
+
+.display-xl {
+  font-size: clamp(3.4rem, 10.5vw, 11.5rem);
+}
+
+.display-lg {
+  font-size: clamp(2.9rem, 7.4vw, 7.75rem);
+}
+
+.display-md {
+  font-size: clamp(2.4rem, 5vw, 4.75rem);
+}
+
+.display-sm {
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  line-height: 0.92;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 3px;
+  background: var(--orange);
+  flex: none;
+}
+
+.lead {
+  font-size: clamp(1.075rem, 1.35vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.index-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+/* ───────────────────────── Buttons & links ───────────────────────── */
+.btn {
+  --btn-bg: var(--orange);
+  --btn-fg: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  overflow: hidden;
+  isolation: isolate;
+  transition: color var(--t-hover) var(--ease);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms var(--ease);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn .arrow {
+  transition: transform var(--t-hover) var(--ease);
+}
+
+.btn:hover .arrow,
+.btn:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--white);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  --btn-fg: var(--ink);
+}
+
+.btn-navy {
+  --btn-bg: var(--navy);
+  --btn-fg: var(--white);
+}
+
+.btn-navy::before {
+  background: var(--orange);
+}
+
+.btn-navy:hover,
+.btn-navy:focus-visible {
+  --btn-fg: var(--ink);
+}
+
+/* Animated underline link */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 2px;
+  transition: background-size 320ms var(--ease);
+}
+
+.link-line:hover,
+.link-line:focus-visible {
+  background-size: 100% 1.5px;
+}
+
+/* Text link with arrow, used for product inquiry */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.arrow-link .rule {
+  display: inline-block;
+  width: 1.75rem;
+  height: 2px;
+  background: var(--orange);
+  transition: width 320ms var(--ease);
+}
+
+.arrow-link:hover .rule,
+.arrow-link:focus-visible .rule {
+  width: 3rem;
+}
+
+/* ───────────────────────── Motion: reveals ─────────────────────────
+   Content is only hidden when JS is running (html.js) and motion is allowed,
+   so nothing is lost without JS or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    transition:
+      opacity var(--t-reveal) var(--ease),
+      transform var(--t-reveal) var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal="fade"] {
+    transform: none;
+  }
+
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Image reveal: a wipe upward, with the image settling from a slight zoom.
+     The observed element itself is never clipped (Chrome's IntersectionObserver
+     honours the target's own clip-path); its children are. */
+  .js [data-reveal="image"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="image"] > * {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1100ms var(--ease-in-out);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal="image"] .reveal-media {
+    transform: scale(1.12);
+    transition:
+      clip-path 1100ms var(--ease-in-out),
+      transform 1500ms var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal="image"].is-in > * {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .js [data-reveal="image"].is-in .reveal-media {
+    transform: scale(1);
+  }
+
+  /* Rule that draws itself in */
+  .js [data-reveal="rule"] {
+    opacity: 1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 900ms var(--ease);
+    transition-delay: var(--delay, 0ms);
+  }
+
+  .js [data-reveal="rule"].is-in {
+    transform: scaleX(1);
+  }
+
+  /* Headline lines rising out of a mask (on load) */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-right: 0.08em; /* room for the italic overhang */
+    margin-bottom: -0.04em;
+  }
+
+  .line-mask > span {
+    display: block;
+    transform: translate3d(0, 105%, 0);
+    animation: line-up var(--t-major) var(--ease) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .fade-up {
+    opacity: 0;
+    animation: fade-up var(--t-reveal) var(--ease) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .hero-media-in {
+    opacity: 0;
+    animation: hero-media 1400ms var(--ease) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+}
+
+@keyframes line-up {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-media {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ───────────────────────── Product presentation ───────────────────────── */
+.product-stage {
+  position: relative;
+  background:
+    radial-gradient(60% 55% at 50% 45%, #ffffff 0%, rgb(255 255 255 / 0) 70%),
+    var(--mist);
+}
+
+.product-img {
+  object-fit: contain;
+  filter: drop-shadow(0 28px 30px rgb(21 25 31 / 0.22)) drop-shadow(0 6px 8px rgb(21 25 31 / 0.18));
+  transition: transform 900ms var(--ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-row:hover .product-img {
+    transform: translate3d(0, -10px, 0) scale(1.02);
+  }
+}
+
+/* ───────────────────────── Page transitions ─────────────────────────
+   React <ViewTransition> wraps page content; the header stays put. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page) {
+    animation: page-out 260ms var(--ease-in-out) both;
+  }
+
+  ::view-transition-new(.page) {
+    animation: page-in 620ms var(--ease) 80ms both;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+}
+
+/* ───────────────────────── Reduced motion ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
