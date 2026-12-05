@@ -10,6 +10,14 @@ import { site } from "@/lib/site";
 
 const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
 
+/** About-section lineup. `scale` = height relative to the hole opener (from the BITCO flyer lineup). */
+const lineup = [
+  { src: "/products/lineup/pdc.png", width: 915, height: 1400, scale: 0.68, alt: "BITCO PDC bit" },
+  { src: "/products/lineup/hole-opener.png", width: 783, height: 1400, scale: 1, alt: "BITCO hole opener" },
+  { src: "/products/lineup/mill-tooth.png", width: 1009, height: 1400, scale: 0.68, alt: "BITCO mill tooth tricone bit" },
+  { src: "/products/lineup/tci-button.png", width: 1041, height: 1325, scale: 0.6, alt: "BITCO TCI button tricone bit" },
+].map((t) => ({ ...t, col: +((t.width / t.height) * t.scale).toFixed(4) }));
+
 const reasons = [
   {
     title: "Extensive West Coast inventory",
@@ -149,19 +157,32 @@ export default function Home() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <figure data-reveal="image" className="relative overflow-hidden">
-              <div className="reveal-media">
-                <Image
-                  src="/images/bitco-lineup.jpg"
-                  alt="BITCO PDC bit, hole opener, mill tooth tricone and TCI tricone bit lined up on a reflective floor"
-                  width={1420}
-                  height={745}
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="h-auto w-full"
-                  quality={85}
-                />
-              </div>
-            </figure>
+            {/* Four individual tools on one baseline. Column widths are each tool's
+                aspect ratio × its height relative to the hole opener, so images are
+                only ever scaled uniformly (never cropped or stretched). */}
+            <ul
+              aria-label="BITCO drilling tools"
+              className="mx-auto grid max-w-[42rem] items-end gap-x-[3%] lg:max-w-none"
+              style={{ gridTemplateColumns: lineup.map((t) => `minmax(0,${t.col}fr)`).join(" ") }}
+            >
+              {lineup.map((t, i) => (
+                <li key={t.src} data-reveal style={d(i * 120)} className="relative">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-[3%] bottom-0 aspect-[7/1] translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(8_14_30/0.55),transparent)] blur-[2px]"
+                  />
+                  <Image
+                    src={t.src}
+                    alt={t.alt}
+                    width={t.width}
+                    height={t.height}
+                    sizes="(min-width: 1024px) 15vw, 26vw"
+                    className="relative h-auto w-full drop-shadow-[0_18px_22px_rgb(8_14_30/0.45)]"
+                    quality={85}
+                  />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
