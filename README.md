@@ -64,7 +64,8 @@ The original high-resolution masters (100 MB+) are **not** committed. Re-export 
 ## Motion and accessibility
 
 - Timing: hover 150–250 ms, reveals about 700 ms, major transitions 600–1000 ms. Every animation uses one easing curve, `cubic-bezier(0.22, 1, 0.36, 1)`.
-- `prefers-reduced-motion: reduce` disables reveals, parallax, and page transitions. All content is shown immediately.
+- `prefers-reduced-motion: reduce` disables reveals, parallax, page transitions and the background video (its poster frame shows instead). All content is shown immediately.
+- The homepage About section has a muted, looping background video (`public/video/threads.mp4`, about 4.6 MB, no audio track, with a navy wash over it). It is decorative (`aria-hidden`), loads only metadata up front, and pauses while off screen.
 - Without JavaScript, content is never hidden: reveal styles only apply once `html.js` is set.
 - The site includes a skip link, visible focus rings, a keyboard-accessible mobile menu (focus is trapped while it is open, Esc closes it), one `h1` per page, and semantic landmarks.
 

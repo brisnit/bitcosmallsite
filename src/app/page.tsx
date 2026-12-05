@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
+import { BackgroundVideo } from "@/components/BackgroundVideo";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Parallax } from "@/components/Parallax";
 import { ProductFeature } from "@/components/ProductFeature";
@@ -99,7 +100,17 @@ export default function Home() {
       </section>
 
       {/* ───────────── B · About ───────────── */}
-      <section aria-labelledby="about-title" className="section-y overflow-hidden bg-navy text-white">
+      <section aria-labelledby="about-title" className="section-y relative isolate overflow-hidden bg-navy text-white">
+        <BackgroundVideo
+          src="/video/threads.mp4"
+          poster="/video/threads-poster.jpg"
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+        />
+        {/* Navy wash keeps the type legible over the footage */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(30_50_99/0.9)_0%,rgb(30_50_99/0.76)_45%,rgb(30_50_99/0.48)_100%)] max-lg:bg-[rgb(30_50_99/0.8)]"
+        />
         <div className="container-x grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
           <div className="lg:col-span-5">
             <p data-reveal className="eyebrow text-white/80">
@@ -115,18 +126,18 @@ export default function Home() {
               Bakersfield, California. We keep an extensive inventory on hand, know the tools we sell, and give you a
               straight answer on what will work in your hole.
             </p>
-            <dl data-reveal style={d(200)} className="mt-10 grid grid-cols-3 gap-6 border-t border-white/15 pt-8">
+            <dl data-reveal style={d(200)} className="mt-10 grid grid-cols-3 gap-4 border-t sm:gap-6 border-white/15 pt-8">
               <div>
                 <dt className="text-xs uppercase tracking-[0.18em] text-white/60">In business</dt>
-                <dd className="display mt-2 text-4xl not-italic">Since {site.since}</dd>
+                <dd className="display mt-2 text-[clamp(1.35rem,5.8vw,2.25rem)] not-italic">Since {site.since}</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-[0.18em] text-white/60">Based in</dt>
-                <dd className="display mt-2 text-4xl not-italic">Bakersfield</dd>
+                <dd className="display mt-2 text-[clamp(1.35rem,5.8vw,2.25rem)] not-italic">Bakersfield</dd>
               </div>
               <div>
                 <dt className="text-xs uppercase tracking-[0.18em] text-white/60">Serving</dt>
-                <dd className="display mt-2 text-4xl not-italic">West Coast</dd>
+                <dd className="display mt-2 text-[clamp(1.35rem,5.8vw,2.25rem)] not-italic">West Coast</dd>
               </div>
             </dl>
             <div data-reveal style={d(260)} className="mt-10">
